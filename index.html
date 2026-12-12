@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Assistente Magia Privato — Compagnia di studio</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>♠ Assistente Magia Privato</h1>
+  <p>Compagnia di studio per prestigiatori: assistente che parla solo di magia e il tuo archivio personale di idee, effetti e risorse trovate in rete. Si entra con email e codice.</p>
+</header>
+
+<main>
+  <!-- ACCESSO -->
+  <section id="schermata-accesso" class="card">
+    <h2>Entra nello studio</h2>
+    <p class="muted">Archivio e conversazioni sono legati alla tua email: ogni prestigiatore ha il suo studio.</p>
+    <div class="row">
+      <button id="tab-entra" class="primary" type="button">Entra</button>
+      <button id="tab-crea" type="button">Prima volta? Crea accesso</button>
+    </div>
+    <label for="email">Email</label>
+    <input id="email" type="email" placeholder="tu@esempio.it" autocomplete="email">
+    <label for="codice">Il tuo codice</label>
+    <input id="codice" type="password" placeholder="Almeno 6 caratteri" autocomplete="current-password">
+    <p><label><input type="checkbox" id="ricordami" checked style="width:auto"> Ricordami su questo dispositivo</label></p>
+    <p id="errore-accesso" class="errore"></p>
+    <button id="btn-accesso" class="primary" type="button" style="width:100%">Entra nello studio ♠</button>
+    <p id="nota-accesso" class="muted"></p>
+  </section>
+
+  <!-- APP -->
+  <section id="app" class="hidden">
+    <div class="row">
+      <span id="chi-sono" class="pill"></span>
+      <span id="stato-ia" class="pill"></span>
+      <button id="btn-esci" class="small" type="button">Esci</button>
+    </div>
+
+    <div class="tabs">
+      <button data-tab="assistente" class="active" type="button">💬 Assistente</button>
+      <button data-tab="archivio" type="button">🗂 Archivio</button>
+      <button data-tab="scopri" type="button">🧭 Scopri</button>
+      <button data-tab="accesso" type="button">🔑 Accesso</button>
+    </div>
+
+    <!-- ASSISTENTE -->
+    <div id="tab-assistente">
+      <div class="card">
+        <div id="stato-voce">Pronto: scrivi o tocca «Parla»</div>
+        <div id="trascrizione"></div>
+        <button id="parla-btn" type="button">🎤 Parla</button>
+        <div class="row" style="margin-top:10px">
+          <input id="domanda" type="text" placeholder="Oppure scrivi qui la domanda…" style="flex:1; min-width:180px">
+          <button id="btn-chiedi" class="primary" type="button">Chiedi</button>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <button id="btn-voce" class="small" type="button">🔊 Risposta a voce: attiva</button>
+          <button id="btn-prova-voce" class="small" type="button">🔊 Prova voce</button>
+          <button id="btn-ascolta" class="small" type="button">🔊 Ascolta la risposta</button>
+        </div>
+        <p><label><input type="checkbox" id="ricerca-web" checked style="width:auto"> 🌐 Ricerca web (solo domande scritte)</label></p>
+        <p class="muted">A voce le risposte sono brevi e senza ricerca web. Scrivendo, l'assistente può cercare in rete e citare le fonti.</p>
+        <div class="row">
+          <button id="btn-nuova" class="small" type="button">＋ Nuova sessione</button>
+          <select id="sessioni" style="flex:1; min-width:160px"></select>
+        </div>
+      </div>
+      <div id="chat"></div>
+    </div>
+
+    <!-- ARCHIVIO -->
+    <div id="tab-archivio" class="hidden">
+      <div class="card">
+        <h2>Il tuo archivio</h2>
+        <p class="muted">Solo tu vedi queste schede: sono legate alla tua email.</p>
+        <label for="nota-titolo">Titolo</label>
+        <input id="nota-titolo" type="text" placeholder="Es. Forzatura con la calcolatrice">
+        <label for="nota-tipo">Tipo</label>
+        <select id="nota-tipo">
+          <option value="idea">Idea</option>
+          <option value="effetto">Effetto</option>
+          <option value="link">Link</option>
+          <option value="appunto">Appunto</option>
+        </select>
+        <label for="nota-url">Link (facoltativo)</label>
+        <input id="nota-url" type="url" placeholder="https://…">
+        <label for="nota-testo">Appunti</label>
+        <textarea id="nota-testo" placeholder="Scrivi l'idea, il metodo, la presentazione…"></textarea>
+        <button id="btn-salva-nota" class="primary" type="button" style="width:100%; margin-top:10px">Salva scheda</button>
+        <p id="nota-msg"></p>
+      </div>
+      <div id="lista-note"></div>
+    </div>
+
+    <!-- SCOPRI -->
+    <div id="tab-scopri" class="hidden">
+      <div class="card">
+        <h2>Scopri risorse di magia</h2>
+        <p class="muted">La ricerca dà priorità alle fonti italiane.</p>
+        <div class="row">
+          <input id="cerca-q" type="text" placeholder="Es. forzatura numero telefono" style="flex:1; min-width:180px">
+          <button id="btn-cerca" class="primary" type="button">Cerca</button>
+        </div>
+        <p id="cerca-msg" class="muted"></p>
+      </div>
+      <div id="risultati"></div>
+    </div>
+
+    <!-- ACCESSO / OSPITI -->
+    <div id="tab-accesso" class="hidden">
+      <div class="card">
+        <h2>Accesso e codici ospite</h2>
+        <p id="accesso-info" class="muted"></p>
+        <div id="pannello-proprietario" class="hidden">
+          <h3>Crea un codice ospite</h3>
+          <label for="ospite-email">Email dell'ospite</label>
+          <input id="ospite-email" type="email" placeholder="ospite@esempio.it">
+          <label for="ospite-codice">Codice ospite</label>
+          <input id="ospite-codice" type="text" placeholder="Almeno 6 caratteri">
+          <button id="btn-crea-ospite" class="primary" type="button" style="width:100%; margin-top:10px">Crea codice ospite</button>
+          <p id="ospite-msg"></p>
+          <h3>Codici creati</h3>
+          <div id="lista-codici"></div>
+        </div>
+        <h3>Cambia il tuo codice</h3>
+        <label for="codice-attuale">Codice attuale</label>
+        <input id="codice-attuale" type="password">
+        <label for="codice-nuovo">Nuovo codice</label>
+        <input id="codice-nuovo" type="password" placeholder="Almeno 6 caratteri">
+        <button id="btn-cambia-codice" type="button" style="width:100%; margin-top:10px">Cambia codice</button>
+        <p id="cambia-msg"></p>
+      </div>
+      <div class="card">
+        <h2>♠ Sostieni il progetto</h2>
+        <p>Se vuoi donare qualcosa per sostenere questo progetto, manda un'email a <a href="mailto:pistacchiomagic@gmail.com">pistacchiomagic@gmail.com</a>.</p>
+        <p class="muted">La donazione è libera e facoltativa. Nessun pagamento avviene dentro l'app.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Assistente Magia Privato — compagnia di studio per prestigiatori. Parla solo di magia e prestidigitazione, in italiano.</p>
+</footer>
+<script src="/app.js"></script>
+</body>
+</html>
